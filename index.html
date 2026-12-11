@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desenvolvimento WEB &amp; Design · Ivo Barbosa</title>
+<meta name="claude:search" content="Site de apresentação de Desenvolvimento WEB &amp; Design, o negócio de criação de sites de Ivo Barbosa. Mostra serviços, processo de trabalho, projetos e contactos. Fundo preto com luzes desfocadas coloridas, títulos em maiúsculas prateadas, destaque amarelo e o logótipo DW &amp; D, com uma maquete de site num portátil e num telemóvel.">
+<meta name="description" content="Desenvolvimento WEB &amp; Design: sites e lojas online à medida para pequenos negócios, por Ivo Barbosa. Orçamento grátis: 916 498 885.">
+<meta property="og:title" content="Desenvolvimento WEB &amp; Design">
+<meta property="og:description" content="Sites à medida · Preços apelativos. Orçamento grátis: 916 498 885.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23505050'/%3E%3Cstop offset='.55' stop-color='%23141414'/%3E%3Cstop offset='1' stop-color='%23000'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='9' fill='url(%23g)' stroke='%23777' stroke-width='1.5'/%3E%3Ctext x='32' y='29' font-family='Segoe UI,Arial' font-size='22' fill='%23eee' text-anchor='middle'%3EDW%3C/text%3E%3Ctext x='32' y='53' font-family='Segoe UI,Arial' font-size='22' fill='%23eee' text-anchor='middle'%3E%26amp; D%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#09070d; --bg2:#110e17; --panel:#17131f; --line:rgba(255,255,255,.12);
+  --ink:#f4f3f7; --soft:#b4afc2; --dim:#7f7a8c;
+  --yellow:#ffcf2e; --pink:#ff3d9a; --silver:#d9dbe0;
+}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.65 Montserrat,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.band{position:relative;padding-block:clamp(60px,8vw,112px);padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
+.in{position:relative;max-width:1180px;margin:0 auto}
+h1,h2,h3{font-weight:700;line-height:1.1;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.8vw,42px);margin-bottom:16px}
+.intro{color:var(--soft);max-width:560px;font-size:17px}
+
+/* Luzes desfocadas, como na capa */
+.bokeh{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bokeh i{position:absolute;border-radius:50%;opacity:.55}
+.bokeh i::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+
+/* Kicker da capa: letras espaçadas com linha fina */
+.kicker{display:inline-block;font-size:13px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--silver);padding-top:12px;border-top:1px solid rgba(255,255,255,.35);margin-bottom:26px}
+
+/* Logótipo DW & D */
+.logo{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:7px;flex:none;
+  background:linear-gradient(180deg,#5a5a5a 0%,#1c1c1c 48%,#050505 100%);
+  border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 14px rgba(0,0,0,.6);
+  font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;font-weight:400;color:#eeeeee;line-height:.98;text-align:center;font-size:16px}
+.logo span{display:block}
+.logo.big{width:200px;height:200px;border-radius:26px;font-size:72px;border-width:2px}
+
+/* Cabeçalho */
+header{position:sticky;top:0;z-index:5;background:rgba(9,7,13,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 max(5vw,18px)}
+header .in{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand b{font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase;line-height:1.2}
+nav{display:flex;align-items:center;gap:30px}
+nav a{text-decoration:none;font-size:15px;color:var(--soft);font-weight:500}
+nav a:hover{color:var(--ink)}
+
+/* Botões no estilo do botão da capa */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:8px;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.btn.pill{background:linear-gradient(180deg,#f2f2f2,#cfcfd3);color:#16131b;box-shadow:0 6px 20px rgba(0,0,0,.45),inset 0 1px 0 #fff}
+.btn.pill:hover{transform:translateY(-1px);background:linear-gradient(180deg,#fff,#dcdce0)}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.55);color:var(--ink)}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+nav .btn{min-height:40px;padding:0 16px;font-size:12px}
+a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+
+/* Abertura */
+.hero{overflow:hidden;padding-top:clamp(56px,7vw,100px);padding-bottom:clamp(48px,6vw,80px);background:#07050b}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,5,11,.92) 0%,rgba(7,5,11,.55) 45%,rgba(7,5,11,0) 75%);z-index:0}
+.hero .wordmark{position:relative;font-size:clamp(26px,4.3vw,54px);font-weight:900;text-transform:uppercase;letter-spacing:.01em;line-height:1;text-align:center;
+  background:linear-gradient(180deg,#ffffff 0%,#e6e8ec 45%,#9da2ab 52%,#d6d9de 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:14px}
+.hero .sub{position:relative;text-align:center;margin-bottom:clamp(40px,6vw,72px)}
+.hero .sub .kicker{margin-bottom:0}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:800;margin-bottom:22px;line-height:1.08}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero .lead{font-size:18px;color:#d0ccdb;max-width:500px;margin-bottom:22px}
+.dots{list-style:none;display:grid;gap:6px;margin-bottom:32px;font-weight:600;font-size:16px}
+.dots li{padding-left:22px;position:relative}
+.dots li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px rgba(255,61,154,.8)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Maquete */
+.stage{position:relative;padding-top:10px}
+.laptop{position:relative;margin-left:auto;width:100%;max-width:620px}
+.screen{background:#1d1d22;border-radius:14px 14px 0 0;padding:11px 11px 0;box-shadow:0 40px 80px -24px rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.08)}
+.site{background:#fbf7f2;border-radius:5px 5px 0 0;overflow:hidden;aspect-ratio:16/10;display:flex;flex-direction:column;font-size:11px;color:#2b2118}
+.site .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-size:10px}
+.site .bar b{font-size:13px;letter-spacing:.02em}
+.site .bar span{display:flex;gap:12px;color:#7a6a5a}
+.site .bar em{font-style:normal}
+.site .top{flex:1;display:grid;grid-template-columns:1fr 1fr}
+.site .copy{padding:18px 16px;display:flex;flex-direction:column;justify-content:center}
+.site .copy strong{font-size:21px;line-height:1.05;font-weight:700;margin-bottom:8px}
+.site .copy small{font-size:10px;color:#7a6a5a;margin-bottom:12px}
+.site .copy i{align-self:flex-start;font-style:normal;background:#b5452b;color:#fff;padding:6px 12px;border-radius:4px;font-size:10px;font-weight:700}
+.site .photo{background:linear-gradient(160deg,#e9b77a,#c9783f);position:relative;overflow:hidden}
+.site .photo svg{position:absolute;inset:0;width:100%;height:100%}
+.site .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 16px 14px;background:#fff}
+.site .menu div{border-top:2px solid #b5452b;padding-top:6px;font-size:9px;color:#7a6a5a}
+.site .menu div b{display:block;color:#2b2118;font-size:10px}
+.base{height:15px;background:linear-gradient(#c9ccd3,#8e939c);border-radius:0 0 14px 14px;margin:0 -4%;position:relative}
+.base::after{content:"";position:absolute;left:42%;right:42%;top:0;height:5px;background:#7d828b;border-radius:0 0 6px 6px}
+.phone{position:absolute;right:-2%;bottom:-8px;width:27%;max-width:160px;background:#1d1d22;border-radius:24px;padding:7px;box-shadow:0 30px 50px -16px rgba(0,0,0,.9);border:1px solid rgba(255,255,255,.1)}
+.phone .site{border-radius:18px;aspect-ratio:9/18.5}
+.phone .site .bar{padding:12px 10px 6px}
+.phone .site .bar b{font-size:10px}
+.phone .site .photo{flex:0 0 36%}
+.phone .site .copy{padding:10px}
+.phone .site .copy strong{font-size:13px}
+.phone .site .copy small{font-size:8px}
+.phone .site .copy i{font-size:8px;padding:5px 9px}
+.caption{position:relative;font-size:13px;color:var(--dim);text-align:right;margin-top:18px}
+
+/* Serviços */
+.services{background:var(--bg)}
+.services .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:44px}
+.list{border-top:1px solid rgba(255,255,255,.4)}
+.row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr) minmax(0,.8fr);gap:32px;padding:28px 0;border-bottom:1px solid var(--line)}
+.row h3{font-size:21px;font-weight:700}
+.row p{color:var(--soft)}
+.row ul{list-style:none;font-size:14.5px;color:var(--soft)}
+.row li{padding-left:18px;position:relative}
+.row li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--pink)}
+
+/* Processo */
+.process{background:var(--bg2);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:46px;position:relative}
+.steps::before{content:"";position:absolute;left:8px;right:0;top:8px;height:2px;background:linear-gradient(90deg,var(--yellow),rgba(255,207,46,.15))}
+.step{padding-right:26px;position:relative}
+.step .dot{width:18px;height:18px;border-radius:50%;background:var(--yellow);border:4px solid var(--bg2);box-shadow:0 0 0 2px var(--yellow);margin-bottom:22px;position:relative;z-index:1}
+.step .when{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);font-weight:600;margin-bottom:6px}
+.step h3{font-size:20px;margin-bottom:8px}
+.step p{color:var(--soft);font-size:15.5px}
+
+/* Projetos */
+.projects{background:var(--bg)}
+.projects h3.group{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--silver);font-weight:600;margin:56px 0 22px;padding-top:12px;border-top:1px solid var(--line)}
+.projects .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.projects .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.proj{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.show{position:relative;background:#050408}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:16/9}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;height:100%;scroll-snap-align:start;display:grid;place-items:center;position:relative;overflow:hidden}
+.track img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.track figure.screen img{inset:7% 8% 12%;width:84%;height:81%;filter:drop-shadow(0 16px 30px rgba(0,0,0,.7))}
+.track figcaption{position:absolute;left:12px;bottom:10px;font-size:12px;color:#d8d4e3;background:rgba(5,4,8,.7);padding:3px 9px;border-radius:4px}
+.show .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(9,7,13,.7);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.show .nav:hover{background:rgba(255,255,255,.15)}
+.show .nav:focus-visible{outline:3px solid var(--yellow)}
+.show .prev{left:10px}.show .next{right:10px}
+.dots-row{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+.dots-row button{width:8px;height:8px;border-radius:50%;border:0;background:rgba(255,255,255,.35);cursor:pointer;padding:0}
+.dots-row button.on{background:var(--yellow)}
+.proj .body{padding:22px 22px 18px;display:flex;flex-direction:column;flex:1}
+.proj .logo-img{height:34px;width:auto;align-self:flex-start;margin-bottom:12px}
+.proj h4{font-size:19px;font-weight:700;margin-bottom:4px}
+.proj .year{font-size:13px;color:var(--yellow);font-weight:600;margin-bottom:10px}
+.proj p{color:var(--soft);font-size:15px;margin-bottom:14px}
+.proj .meta{font-size:13.5px;color:var(--dim);margin-top:auto;display:flex;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.proj .meta a{color:var(--yellow);font-weight:600;text-decoration:none}
+.proj .meta a:hover{text-decoration:underline}
+.more-clients{margin-top:22px;color:var(--soft);font-size:15px}
+.more-clients b{color:var(--ink)}
+
+/* Sobre */
+.about{background:var(--bg2);border-top:1px solid var(--line);overflow:hidden}
+.about .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.mark{position:relative;display:grid;place-items:center;width:280px;height:280px;border-radius:50%;overflow:hidden;background:#06050a}
+.mark .bokeh i{opacity:.8}
+.mark .logo{position:relative}
+.about blockquote{font-size:clamp(22px,2.6vw,30px);line-height:1.3;font-weight:600;margin-bottom:22px}
+.about p{color:var(--soft);margin-bottom:14px;max-width:620px}
+.about .sig{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-top:24px}
+
+/* Contacto */
+.contact{background:#07050b;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,5,11,.94) 0%,rgba(7,5,11,.75) 55%,rgba(7,5,11,.35) 100%);z-index:0}
+.contact .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
+.contact h2{font-size:clamp(32px,4.4vw,52px);font-weight:800}
+.contact h2 em{font-style:normal;color:var(--yellow)}
+.contact .actions{margin-top:30px}
+.channels{display:grid;border-top:1px solid rgba(255,255,255,.25)}
+.channels a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.18);text-decoration:none;transition:padding .2s}
+.channels a:hover{padding-left:8px}
+.channels span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.channels b{font-size:clamp(17px,2vw,22px);font-weight:600;overflow-wrap:anywhere;text-align:right}
+.channels a:hover b{color:var(--yellow)}
+
+footer{background:#050408;color:var(--dim);font-size:12px;letter-spacing:.24em;text-transform:uppercase;padding:26px max(5vw,18px);border-top:1px solid var(--line)}
+footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+@media (max-width:960px){
+  .hero .grid,.services .head,.contact .in{grid-template-columns:minmax(0,1fr)}
+  .about .in{grid-template-columns:minmax(0,1fr);justify-items:start}
+  .stage{max-width:600px}
+  .row{grid-template-columns:minmax(0,1fr);gap:10px}
+  .projects .grid,.projects .grid.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:36px}
+  .steps::before{display:none}
+  .hero::before{background:linear-gradient(180deg,rgba(7,5,11,.5),rgba(7,5,11,.85) 40%,rgba(7,5,11,.6))}
+}
+@media (max-width:720px){
+  nav a:not(.btn){display:none}
+  .brand b{display:none}
+  .projects .grid,.projects .grid.three,.steps{grid-template-columns:minmax(0,1fr)}
+  .phone{width:30%}
+  .site .copy strong{font-size:14px}
+  .site .menu{display:none}
+  .caption{text-align:left}
+  .phone{width:25%}
+  .phone .site .copy strong{font-size:10px}
+  .phone .site .copy small{display:none}
+  .mark{width:200px;height:200px}
+  .logo.big{width:140px;height:140px;font-size:50px;border-radius:18px}
+  .kicker{letter-spacing:.2em;font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <a class="brand" href="#inicio" aria-label="Desenvolvimento WEB &amp; Design, início">
+      <span class="logo" aria-hidden="true"><span>DW</span><span>&amp; D</span></span>
+      <b>Desenvolvimento<br>WEB &amp; Design</b>
+    </a>
+    <nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#processo">Processo</a>
+      <a href="#projetos">Projetos</a>
+      <a class="btn pill" href="#contacto">Orçamento grátis</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="band hero">
+  <div class="bokeh" data-set="hero"></div>
+  <div class="in">
+    <p class="wordmark">Desenvolvimento WEB &amp; Design</p>
+    <div class="sub"><span class="kicker">Sites à medida · Preços apelativos</span></div>
+
+    <div class="grid">
+      <div>
+        <h1>O seu negócio merece um site <em>à sua medida.</em></h1>
+        <p class="lead">Desenho e programo sites e lojas online para pequenos negócios. Fala sempre comigo, do primeiro esboço à manutenção.</p>
+        <ul class="dots">
+          <li>Sites institucionais e de apresentação</li>
+          <li>Lojas online</li>
+          <li>Adaptados a telemóvel e tablet</li>
+          <li>Design e imagem gráfica</li>
+        </ul>
+        <div class="actions">
+          <a class="btn pill" href="tel:+351916498885">Orçamento grátis · 916 498 885</a>
+          <a class="btn ghost" href="#projetos">Ver projetos</a>
+        </div>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <div class="laptop">
+          <div class="screen">
+            <div class="site">
+              <div class="bar"><b>Tasca do Largo</b><span><em>Menu</em><em>Reservas</em><em>Contactos</em></span></div>
+              <div class="top">
+                <div class="copy">
+                  <strong>Cozinha de casa, todos os dias.</strong>
+                  <small>Almoços e jantares de terça a domingo.</small>
+                  <i>Reservar mesa</i>
+                </div>
+                <div class="photo">
+                  <svg viewBox="0 0 200 160" preserveAspectRatio="xMidYMid slice">
+                    <ellipse cx="104" cy="128" rx="78" ry="16" fill="#8f4a22" opacity=".45"/>
+                    <ellipse cx="100" cy="98" rx="70" ry="40" fill="#f6f1ea"/>
+                    <ellipse cx="100" cy="94" rx="52" ry="28" fill="#ebe3d8"/>
+                    <ellipse cx="88" cy="92" rx="22" ry="12" fill="#d98b3a"/>
+                    <ellipse cx="114" cy="96" rx="18" ry="10" fill="#7a9a3c"/>
+                    <ellipse cx="104" cy="86" rx="12" ry="6" fill="#c9562c"/>
+                    <ellipse cx="80" cy="88" rx="7" ry="3" fill="#f0b56a" opacity=".8"/>
+                    <rect x="168" y="30" width="10" height="90" rx="4" fill="#ddd3c6"/>
+                    <rect x="20" y="40" width="8" height="80" rx="4" fill="#ddd3c6"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="menu">
+                <div><b>Bacalhau à Brás</b>Prato do dia</div>
+                <div><b>Arroz de pato</b>Quinta e sábado</div>
+                <div><b>Leite-creme</b>Sobremesa da casa</div>
+              </div>
+            </div>
+          </div>
+          <div class="base"></div>
+        </div>
+        <div class="phone">
+          <div class="site">
+            <div class="bar"><b>Tasca do Largo</b></div>
+            <div class="photo">
+              <svg viewBox="0 0 200 160" preserveAspectRatio="xMidYMid slice">
+                <ellipse cx="100" cy="98" rx="70" ry="40" fill="#f6f1ea"/>
+                <ellipse cx="100" cy="94" rx="52" ry="28" fill="#ebe3d8"/>
+                <ellipse cx="88" cy="92" rx="22" ry="12" fill="#d98b3a"/>
+                <ellipse cx="114" cy="96" rx="18" ry="10" fill="#7a9a3c"/>
+                <ellipse cx="104" cy="86" rx="12" ry="6" fill="#c9562c"/>
+              </svg>
+            </div>
+            <div class="copy">
+              <strong>Cozinha de casa, todos os dias.</strong>
+              <small>Terça a domingo.</small>
+              <i>Reservar mesa</i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="caption">Exemplo ilustrativo: site de um restaurante no computador e no telemóvel.</p>
+  </div>
+</section>
+
+<section class="band services" id="servicos">
+  <div class="in">
+    <div class="head">
+      <h2>O que posso fazer pelo seu negócio</h2>
+      <p class="intro">Cada projeto começa pelo que o seu negócio precisa, não por um modelo pronto. Estes são os trabalhos que faço mais vezes.</p>
+    </div>
+    <div class="list">
+      <div class="row">
+        <h3>Site de apresentação</h3>
+        <p>Um site claro com quem é, o que faz e como o contactar. Pensado para aparecer no Google e para transformar visitas em pedidos.</p>
+        <ul><li>Páginas à medida</li><li>Formulário e WhatsApp</li><li>Ligação ao Google</li></ul>
+      </div>
+      <div class="row">
+        <h3>Loja online</h3>
+        <p>Venda os seus produtos na internet, com pagamentos online e uma gestão simples de encomendas e stock.</p>
+        <ul><li>Catálogo de produtos</li><li>Pagamentos online</li><li>Formação para gerir a loja</li></ul>
+      </div>
+      <div class="row">
+        <h3>Renovação de site</h3>
+        <p>Já tem site mas está antigo, lento ou não funciona bem no telemóvel? Renovo o design e a estrutura, mantendo o seu endereço.</p>
+        <ul><li>Novo design</li><li>Mais rápido</li><li>Adaptado a telemóvel</li></ul>
+      </div>
+      <div class="row">
+        <h3>Manutenção</h3>
+        <p>Atualizo textos, fotos e preços quando precisar, e trato da segurança e das cópias de segurança para não ter de se preocupar.</p>
+        <ul><li>Alterações de conteúdo</li><li>Atualizações de segurança</li><li>Cópias de segurança</li></ul>
+      </div>
+      <div class="row">
+        <h3>Design e imagem gráfica</h3>
+        <p>Logótipo, cartões de visita e imagens para redes sociais com a mesma linha do seu site, para a sua marca ser reconhecida.</p>
+        <ul><li>Logótipo</li><li>Estacionário</li><li>Redes sociais</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band process" id="processo">
+  <div class="in">
+    <h2>Como trabalhamos</h2>
+    <p class="intro">Um processo curto e transparente. Sabe sempre em que ponto está o seu site.</p>
+    <div class="steps">
+      <div class="step"><div class="dot"></div><span class="when">Primeiro contacto</span><h3>Conversa</h3><p>Conta-me o que faz, quem são os seus clientes e o que quer do site.</p></div>
+      <div class="step"><div class="dot"></div><span class="when">Antes de começar</span><h3>Orçamento grátis</h3><p>Recebe uma proposta com preço fechado, prazos e tudo o que está incluído.</p></div>
+      <div class="step"><div class="dot"></div><span class="when">Durante o projeto</span><h3>Construção</h3><p>Vê o site a crescer numa ligação privada e pede ajustes à medida.</p></div>
+      <div class="step"><div class="dot"></div><span class="when">Depois de publicar</span><h3>Acompanhamento</h3><p>Ponho o site online, ensino-o a fazer alterações e continuo disponível.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band projects" id="projetos">
+  <div class="in">
+    <h2>Projetos</h2>
+    <p class="intro">Sites desenhados e programados de raiz, muitos com uma área de gestão própria para o cliente atualizar os conteúdos. Além de sites, desenvolvo software para outros ecrãs.</p>
+
+    <h3 class="group">Trabalhos para clientes</h3>
+    <div class="grid" id="clients"></div>
+    <p class="more-clients">Também trabalhei com <b>Esperancarte</b>, <b>Elsa Soares Cabeleireiros</b> e <b>Graça Ribeiro</b>.</p>
+
+    <h3 class="group">Projetos próprios</h3>
+    <div class="grid" id="own"></div>
+  </div>
+</section>
+
+<section class="band about">
+  <div class="in">
+    <div class="mark" aria-hidden="true">
+      <div class="bokeh" data-set="mark"></div>
+      <span class="logo big"><span>DW</span><span>&amp; D</span></span>
+    </div>
+    <div>
+      <blockquote>Trabalho sozinho de propósito: quem fala consigo é quem faz o seu site.</blockquote>
+      <p>Sou o Ivo Barbosa. Desenvolvo software de vários tipos, de sites a aplicações e sistemas para equipamentos. Gosto de perceber como as coisas funcionam por dentro, e isso nota-se em sites rápidos e bem construídos.</p>
+      <p>Não há gestores de conta nem intermediários. O processo é mais rápido, o preço mais justo, e sabe sempre a quem ligar quando precisa de alguma coisa.</p>
+      <p class="sig">Desenvolvido por: Ivo Barbosa</p>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contacto">
+  <div class="bokeh" data-set="contact"></div>
+  <div class="in">
+    <div>
+      <span class="kicker">Orçamento grátis</span>
+      <h2>Vamos pôr o seu negócio <em>online?</em></h2>
+      <p class="intro">Diga-me o que tem em mente. Respondo com uma proposta gratuita e sem compromisso.</p>
+      <div class="actions">
+        <a class="btn pill" href="https://wa.me/351916498885?text=Ol%C3%A1%20Ivo%2C%20gostava%20de%20pedir%20um%20or%C3%A7amento%20para%20um%20site." target="_blank" rel="noopener">Mensagem no WhatsApp</a>
+      </div>
+    </div>
+    <div class="channels">
+      <a href="tel:+351916498885"><span>Telefone</span><b>916 498 885</b></a>
+      <a href="mailto:ivocrb@gmail.com?subject=Pedido%20de%20or%C3%A7amento"><span>Email</span><b>ivocrb@gmail.com</b></a>
+      <a href="https://www.facebook.com/DesenvolvimentoWebDesign" target="_blank" rel="noopener"><span>Facebook</span><b>Desenvolvimento WEB &amp; Design</b></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>© <span id="y">2026</span> Desenvolvimento WEB &amp; Design</span>
+    <span>Desenvolvido por: Ivo Barbosa</span>
+  </div>
+</footer>
+
+<script>
+{
+  const C={p:'#ff3d9a',r:'#ff4d3d',o:'#ff9a2e',y:'#ffcf2e',g:'#3ddc84',b:'#4fb3ff',t:'#2ee6d6',v:'#a64dff'};
+  // [cor, x%, y%, tamanho px, opacidade]
+  const sets={
+    hero:[['p',8,18,180,.5],['p',14,62,120,.35],['r',38,8,70,.45],['v',30,85,90,.3],['o',62,12,110,.45],['y',78,6,60,.5],['b',90,30,140,.45],['t',96,70,90,.4],['g',70,92,130,.35],['p',55,55,60,.3],['y',46,95,70,.35],['b',22,40,40,.35],['r',86,82,60,.45],['o',3,92,90,.4]],
+    contact:[['p',70,20,200,.5],['b',92,60,150,.45],['y',80,90,90,.5],['g',58,80,120,.35],['r',96,12,70,.45],['v',48,30,80,.3]],
+    mark:[['o',18,30,110,.7],['b',82,22,90,.7],['p',70,80,120,.6],['y',25,85,70,.6],['g',92,60,60,.6],['r',50,8,60,.5]],
+    p1:[['b',12,20,90,.45],['p',88,80,110,.4],['y',85,15,50,.45]],
+    p2:[['y',10,80,100,.4],['p',90,20,90,.45],['g',70,95,70,.35]],
+    p4:[],
+    p3:[['v',15,25,110,.45],['o',90,85,90,.4],['b',85,15,60,.4]]
+  };
+  for(const el of document.querySelectorAll('.bokeh')){
+    const s=sets[el.dataset.set]||[];
+    el.innerHTML=s.map(([c,x,y,d,o])=>`<i style="left:calc(${x}% - ${d/2}px);top:calc(${y}% - ${d/2}px);width:${d}px;height:${d}px;opacity:${o};background:radial-gradient(circle at 50% 50%,${C[c]}cc 0%,${C[c]}88 55%,${C[c]}33 72%,transparent 74%)"></i>`).join('');
+  }
+  document.getElementById('y').textContent=new Date().getFullYear();
+  const ph=(dom)=>[{html:`<div style="display:grid;place-items:center;gap:14px;text-align:center"><span class="logo" style="width:84px;height:84px;font-size:30px;border-radius:12px"><span>DW</span><span>&amp; D</span></span><span style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--silver)">${dom}</span></div>`}];
+  const clients=[
+    {t:'Moto-Lavra',y:'2013 · Máquinas e acessórios agrícolas',d:'Site com catálogo de máquinas e acessórios agrícolas e uma área de gestão para a empresa atualizar produtos e conteúdos.',tech:'HTML · PHP · MySQL · CSS · jQuery',s:ph('moto-lavra.com')},
+    {t:'Adegas das Canadas',y:'2013 · Alojamento rural',d:'Site de alojamento rural com galeria de fotografias, mapa de localização, consulta de disponibilidades e área de gestão de conteúdos.',tech:'HTML · PHP · MySQL · CSS · JavaScript',s:ph('adegasdascanadas.com')},
+    {t:'Orçamento Ideal',y:'2016 · Serviços',d:'Site responsive pensado para telemóvel e tablet, com um backoffice próprio feito à medida para gerir pedidos e conteúdos.',tech:'HTML · PHP · jQuery · CSS',s:ph('orcamentoideal.pt')},
+    {t:'Junta de Freguesia do Sabugueiro',y:'2013 · Institucional',d:'Site institucional da freguesia, com a sua história, caracterização e património natural.',tech:'HTML · Flash · ActionScript',s:ph('jf-sabugueiro.pt')}
+  ];
+  const faces=['solar','brasa','aurora','cume','cumeada','meridiano','farol','horizonte','serra','basalto'];
+  const cap=w=>w[0].toUpperCase()+w.slice(1);
+  const own=[
+    {t:'Mostradores para relógios Garmin',y:'10 mostradores',d:'Mostradores personalizáveis para vários modelos fēnix, tactix e Enduro, desenhados para serem legíveis num ecrã redondo e pequeno.',tech:'Design e programação',link:'https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA',
+     s:faces.map(f=>({src:`garmin-${f}.png`,cap:cap(f)}))},
+    {t:'Firmware para TV box Android',y:'A95X Z2',d:'Sistema Android leve e estável, sem aplicações desnecessárias, com bloqueio de anúncios, relógio no visor e um ecrã inicial próprio.',tech:'Sistemas e interface',link:'https://github.com/ivobarbosa/A95XZ2-BY-IVO-BARBOSA',
+     s:[{src:'tv-sistema.jpg',cap:'Informação do sistema'},{src:'tv-visor.jpg',cap:'Relógio no visor'},{src:'tv-comando.jpg',cap:'Comando'}]}
+  ];
+  const card=(p,i)=>`<article class="proj">
+    <div class="show" data-i="${i}">
+      <div class="track" tabindex="0" aria-label="Imagens de ${p.t}">${p.s.map(x=>x.html?`<figure>${x.html}</figure>`:`<figure class="${x.screen?'screen':''}"><img src="${x.src}" alt="${p.t}: ${x.cap}" loading="lazy">${x.cap?`<figcaption>${x.cap}</figcaption>`:''}</figure>`).join('')}</div>
+      ${p.s.length>1?`<button class="nav prev" aria-label="Imagem anterior">‹</button><button class="nav next" aria-label="Imagem seguinte">›</button><div class="dots-row">${p.s.map((_,k)=>`<button aria-label="Imagem ${k+1}"${k?'':' class="on"'}></button>`).join('')}</div>`:''}
+    </div>
+    <div class="body">
+      ${p.logo?`<img class="logo-img" src="${p.logo}" alt="${p.t}">`:''}
+      <h4>${p.t}</h4><span class="year">${p.y}</span>
+      <p>${p.d}</p>
+      <div class="meta"><span>${p.tech}</span>${p.link?`<a href="${p.link}" target="_blank" rel="noopener">Ver projeto</a>`:''}</div>
+    </div></article>`;
+  document.getElementById('clients').innerHTML=clients.map(card).join('');
+  document.getElementById('own').innerHTML=own.map(card).join('');
+  for(const sh of document.querySelectorAll('.show')){
+    const tr=sh.querySelector('.track'), dots=[...sh.querySelectorAll('.dots-row button')];
+    const go=k=>{const n=tr.children.length;k=(k+n)%n;tr.scrollTo({left:k*tr.clientWidth,behavior:'smooth'})};
+    const cur=()=>Math.round(tr.scrollLeft/tr.clientWidth);
+    sh.querySelector('.prev')?.addEventListener('click',()=>go(cur()-1));
+    sh.querySelector('.next')?.addEventListener('click',()=>go(cur()+1));
+    dots.forEach((d,k)=>d.addEventListener('click',()=>go(k)));
+    tr.addEventListener('scroll',()=>{const c=cur();dots.forEach((d,k)=>d.classList.toggle('on',k===c))},{passive:true});
+    tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur()+1);if(e.key==='ArrowLeft')go(cur()-1)});
+  }
+
+}
+</script>
+</body>
+</html>
