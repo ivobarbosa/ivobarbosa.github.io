@@ -481,7 +481,6 @@ footer a.fb{display:inline-flex;align-items:center;gap:8px}
       <h2 data-i18n>Vamos pôr o seu negócio <em>online?</em></h2>
       <p class="intro" data-i18n>Diga-me o que tem em mente. Respondo com uma proposta gratuita e sem compromisso.</p>
       <div class="channels">
-        <a href="mailto:ivocrb@gmail.com?subject=Pedido%20de%20or%C3%A7amento"><span data-i18n>Email</span><b>ivocrb@gmail.com</b></a>
         <a href="https://www.facebook.com/DesenvolvimentoWebDesign" target="_blank" rel="noopener"><span>Facebook</span><b>Desenvolvimento WEB &amp; Design</b></a>
       </div>
     </div>
@@ -587,11 +586,11 @@ footer a.fb{display:inline-flex;align-items:center;gap:8px}
     hd.querySelectorAll('.mnav a,nav a').forEach(a=>a.addEventListener('click',()=>set(false)));
     document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});})();
   (()=>{const f=document.getElementById('cform'),note=f.querySelector('.fnote'),btn=f.querySelector('button');
-    const M={pt:['Preencha o nome, um email válido e a mensagem.','A enviar…','Obrigado! Recebi o seu pedido e respondo em breve.','Não foi possível enviar. Tente novamente ou escreva para ivocrb@gmail.com.'],
-      en:['Please fill in your name, a valid email and your message.','Sending…','Thank you! I have received your request and will reply soon.','The message could not be sent. Please try again or write to ivocrb@gmail.com.'],
-      fr:['Veuillez indiquer votre nom, un email valide et votre message.','Envoi en cours…','Merci ! J’ai bien reçu votre demande et je vous réponds rapidement.','L’envoi a échoué. Réessayez ou écrivez à ivocrb@gmail.com.'],
-      de:['Bitte geben Sie Ihren Namen, eine gültige E-Mail-Adresse und Ihre Nachricht ein.','Wird gesendet…','Vielen Dank! Ich habe Ihre Anfrage erhalten und melde mich bald.','Senden fehlgeschlagen. Bitte versuchen Sie es erneut oder schreiben Sie an ivocrb@gmail.com.'],
-      it:['Inserisca nome, un’email valida e il messaggio.','Invio in corso…','Grazie! Ho ricevuto la sua richiesta e le risponderò presto.','Invio non riuscito. Riprovi o scriva a ivocrb@gmail.com.']};
+    const M={pt:['Preencha o nome, um email válido e a mensagem.','A enviar…','Obrigado! Recebi o seu pedido e respondo em breve.','Não foi possível enviar. Tente novamente ou fale comigo pelo Facebook.'],
+      en:['Please fill in your name, a valid email and your message.','Sending…','Thank you! I have received your request and will reply soon.','The message could not be sent. Please try again or contact me on Facebook.'],
+      fr:['Veuillez indiquer votre nom, un email valide et votre message.','Envoi en cours…','Merci ! J’ai bien reçu votre demande et je vous réponds rapidement.','L’envoi a échoué. Réessayez ou contactez-moi sur Facebook.'],
+      de:['Bitte geben Sie Ihren Namen, eine gültige E-Mail-Adresse und Ihre Nachricht ein.','Wird gesendet…','Vielen Dank! Ich habe Ihre Anfrage erhalten und melde mich bald.','Senden fehlgeschlagen. Bitte versuchen Sie es erneut oder kontaktieren Sie mich über Facebook.'],
+      it:['Inserisca nome, un’email valida e il messaggio.','Invio in corso…','Grazie! Ho ricevuto la sua richiesta e le risponderò presto.','Invio non riuscito. Riprovi o mi contatti su Facebook.']};
     const m=i=>(M[(document.documentElement.lang||'pt').slice(0,2)]||M.pt)[i];
     f.addEventListener('submit',async e=>{e.preventDefault();
       if(f._honey.value)return;
