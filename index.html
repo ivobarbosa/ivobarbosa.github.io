@@ -221,6 +221,24 @@ footer a:hover{color:var(--ink)}
   .logo.big{width:140px;height:140px;font-size:50px;border-radius:18px}
   .kicker{letter-spacing:.2em;font-size:11.5px}
 }
+.menu-btn{display:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer;place-items:center;padding:0}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:20px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:transform .2s,background .2s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+header.open .menu-btn span{background:transparent}
+header.open .menu-btn span::before{transform:translateY(6px) rotate(45deg)}
+header.open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
+.mnav{display:none}
+@media (max-width:720px){
+  .menu-btn{display:grid}
+  nav{gap:10px}
+  nav .btn.pill{min-height:44px;padding:0 14px;font-size:11px}
+  header.open .mnav{display:flex;flex-direction:column;padding:6px 0 16px;border-top:1px solid var(--line)}
+  .mnav a{text-decoration:none;color:var(--soft);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;padding:14px 4px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+  .mnav a::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink)}
+  .mnav a:last-child{border-bottom:0}
+  .mnav a:hover{color:var(--ink)}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -237,7 +255,15 @@ footer a:hover{color:var(--ink)}
       <a href="#processo">Processo</a>
       <a href="#projetos">Projetos</a>
       <a class="btn pill" href="#contacto">Orçamento grátis</a>
+      <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
     </nav>
+  </div>
+  <div class="mnav" id="mnav">
+    <a href="#servicos">Serviços</a>
+    <a href="#processo">Processo</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#contacto">Contacto</a>
   </div>
 </header>
 
@@ -387,7 +413,7 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section class="band about">
+<section class="band about" id="sobre">
   <div class="in">
     <div class="mark" aria-hidden="true">
       <div class="bokeh" data-set="mark"></div>
@@ -492,6 +518,11 @@ footer a:hover{color:var(--ink)}
   }
 
 }
+  (()=>{const hd=document.querySelector('header'),mb=hd.querySelector('.menu-btn');
+    const set=o=>{hd.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')};
+    mb.addEventListener('click',()=>set(!hd.classList.contains('open')));
+    hd.querySelectorAll('.mnav a,nav a').forEach(a=>a.addEventListener('click',()=>set(false)));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});})();
 </script>
 </body>
 </html>
