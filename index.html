@@ -144,6 +144,10 @@ a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 .track figure{flex:0 0 100%;height:100%;scroll-snap-align:start;display:grid;place-items:center;position:relative;overflow:hidden}
 .track img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .track figure.screen img{inset:7% 8% 12%;width:84%;height:81%;filter:drop-shadow(0 16px 30px rgba(0,0,0,.7))}
+.track .vid{position:absolute;inset:0;display:block}
+.track .vid img{object-fit:cover}
+.track .vid .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:rgba(9,7,13,.78);border:2px solid var(--yellow);display:grid;place-items:center;color:var(--yellow);font-size:26px;padding-left:5px;transition:transform .2s}
+.track .vid:hover .play{transform:translate(-50%,-50%) scale(1.08)}
 .track figcaption{position:absolute;left:12px;bottom:10px;font-size:12px;color:#d8d4e3;background:rgba(5,4,8,.7);padding:3px 9px;border-radius:4px}
 .show .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(9,7,13,.7);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
 .show .nav:hover{background:rgba(255,255,255,.15)}
@@ -445,11 +449,15 @@ footer a:hover{color:var(--ink)}
   }
   document.getElementById('y').textContent=new Date().getFullYear();
   const ph=(dom)=>[{html:`<div style="display:grid;place-items:center;gap:14px;text-align:center"><span class="logo" style="width:84px;height:84px;font-size:30px;border-radius:12px"><span>DW</span><span>&amp; D</span></span><span style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--silver)">${dom}</span></div>`}];
+  const vid=(id,cap)=>[{html:`<a class="vid" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" aria-label="Ver vídeo no YouTube"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${cap}" loading="lazy"><span class="play">▶</span></a><figcaption>${cap}</figcaption>`}];
   const clients=[
     {t:'Moto-Lavra',y:'2013 · Máquinas e acessórios agrícolas',d:'Site com catálogo de máquinas e acessórios agrícolas e uma área de gestão para a empresa atualizar produtos e conteúdos.',tech:'HTML · PHP · MySQL · CSS · jQuery',s:ph('moto-lavra.com')},
     {t:'Adegas das Canadas',y:'2013 · Alojamento rural',d:'Site de alojamento rural com galeria de fotografias, mapa de localização, consulta de disponibilidades e área de gestão de conteúdos.',tech:'HTML · PHP · MySQL · CSS · JavaScript',s:ph('adegasdascanadas.com')},
     {t:'Orçamento Ideal',y:'2016 · Serviços',d:'Site responsive pensado para telemóvel e tablet, com um backoffice próprio feito à medida para gerir pedidos e conteúdos.',tech:'HTML · PHP · jQuery · CSS',s:ph('orcamentoideal.pt')},
-    {t:'Junta de Freguesia do Sabugueiro',y:'2013 · Institucional',d:'Site institucional da freguesia, com a sua história, caracterização e património natural.',tech:'HTML · Flash · ActionScript',s:ph('jf-sabugueiro.pt')}
+    {t:'Junta de Freguesia do Sabugueiro',y:'2013 · Institucional',d:'Site institucional da freguesia, com a sua história, caracterização e património natural.',tech:'HTML · Flash · ActionScript',s:ph('jf-sabugueiro.pt')},
+    {t:'Balão Mágico Animação',y:'2018 · Design gráfico',d:'Reformulação do logótipo e criação do cartão de visita para uma empresa de animação infantil e organização de eventos.',tech:'Logótipo · Cartão de visita',s:[{src:'balao-magico.jpg',cap:'Logótipo e cartão de visita'}]},
+    {t:'Mafavis Grupo Imobiliário',y:'2013 · Imobiliária',d:'Site da imobiliária e vídeo de apresentação da empresa, para usar no site e nas redes sociais.',tech:'Site · Vídeo promocional',link:'https://www.youtube.com/watch?v=4UdJxDu1npM',s:vid('4UdJxDu1npM','Vídeo de apresentação')},
+    {t:'Opção Global',y:'2013 · Vídeo institucional',d:'Vídeo institucional da Opção Global 2 Creative Solutions, feito quando trabalhava na empresa.',tech:'Vídeo · Animação',link:'https://www.youtube.com/watch?v=-aUwzaB315I',s:vid('-aUwzaB315I','Vídeo institucional')}
   ];
   const faces=['solar','brasa','aurora','cume','cumeada','meridiano','farol','horizonte','serra','basalto'];
   const cap=w=>w[0].toUpperCase()+w.slice(1);
@@ -468,7 +476,7 @@ footer a:hover{color:var(--ink)}
       ${p.logo?`<img class="logo-img" src="${p.logo}" alt="${p.t}">`:''}
       <h4>${p.t}</h4><span class="year">${p.y}</span>
       <p>${p.d}</p>
-      <div class="meta"><span>${p.tech}</span>${p.link?`<a href="${p.link}" target="_blank" rel="noopener">Ver projeto</a>`:''}</div>
+      <div class="meta"><span>${p.tech}</span>${p.link?`<a href="${p.link}" target="_blank" rel="noopener">${p.link.includes('youtube')?'Ver vídeo':'Ver projeto'}</a>`:''}</div>
     </div></article>`;
   document.getElementById('clients').innerHTML=clients.map(card).join('');
   document.getElementById('own').innerHTML=own.map(card).join('');
