@@ -618,7 +618,7 @@ footer a.fb{display:inline-flex;align-items:center;gap:8px}
       btn.disabled=true;note.className='fnote';note.textContent=m(1);
       const d=Object.fromEntries(new FormData(f));delete d._honey;
       d._subject='Pedido de orçamento: '+d.nome+(d.empresa?' ('+d.empresa+')':'');d._template='table';d._captcha='false';d._replyto=d.email;d.idioma=document.documentElement.lang;
-      try{const r=await fetch('https://formsubmit.co/ajax/ivocrb@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
+      try{const r=await fetch('https://formsubmit.co/ajax/ed5473819a381dae1ca42ceb16c8e83d',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
         const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw 0;
         f.reset();note.className='fnote ok';note.textContent=m(2)}
       catch(_){note.className='fnote err';note.textContent=m(3)}
